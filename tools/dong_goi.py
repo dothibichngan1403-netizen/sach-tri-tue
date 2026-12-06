@@ -87,7 +87,7 @@ def build_qr() -> Path | None:
     card.paste(q.convert("RGB"), (80, 230))
     y = 230 + q.size[1] + 24
     center(y, URL, f3, "#7A1E1A")
-    center(y + 56, "Android: Chrome ⋮ → Cài đặt ứng dụng  •  iPhone: Safari ⬆️ → Thêm vào MH chính", ImageFont.truetype("C:/Windows/Fonts/segoeui.ttf", 26) if f2 != ImageFont.load_default() else f2, "#6E4B33")
+    center(y + 56, "Android: Chrome (Menu 3 chấm) → Cài đặt ứng dụng  •  iPhone: Safari (Chia sẻ) → Thêm vào MH chính", ImageFont.truetype("C:/Windows/Fonts/segoeui.ttf", 25) if f2 != ImageFont.load_default() else f2, "#6E4B33")
     center(y + 110, "Jenifer_DoNa  •  Tel/Zalo 0902.65.2225 – Ms Ngân", f3, "#C6934B")
     out = OUT / "QR_Cai_Tren_Dien_Thoai.png"
     card.save(out)
