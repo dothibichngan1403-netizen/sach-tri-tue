@@ -1,0 +1,17 @@
+{
+  "name": "Sách Trí Tuệ",
+  "short_name": "Sách Trí Tuệ",
+  "description": "Sách Trí Tuệ — Khai mở trí tuệ từ sách kinh điển: Đọc → Hiểu → Thấu → Ngộ → Hành → Chuyển Hóa → Tự Dẫn Dắt. Thương hiệu Jenifer_DoNa.",
+  "start_url": "./index.html",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "any",
+  "theme_color": "#5C2C16",
+  "background_color": "#FDF8F2",
+  "lang": "vi-VN",
+  "icons": [
+    { "src": "icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any" },
+    { "src": "icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any" },
+    { "src": "icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
+  ]
+}

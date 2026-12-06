@@ -1,0 +1,585 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Sách Trí Tuệ — Jenifer_DoNa</title>
+<meta name="description" content="Sách Trí Tuệ: Đọc → Hiểu → Thấu → Ngộ → Hành → Chuyển Hóa → Tự Dẫn Dắt. Thương hiệu Jenifer_DoNa.">
+<meta name="theme-color" content="#5C2C16">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="Sách Trí Tuệ">
+<link rel="manifest" href="manifest.json">
+<link rel="icon" type="image/png" href="icon-192.png">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<style>
+:root{
+  --fs:20px;
+  --bg:#FDF8F2; --bg2:#F6EBDD; --card:#FFFFFF; --ink:#3B2213; --ink2:#6E4B33; --muted:#8C6E58;
+  --brown:#5C2C16; --gold:#C6934B; --gold2:#E3BF7E; --wine:#7A1E1A; --line:#E8D7C0; --ok:#4E7A3E;
+  --shadow:0 10px 30px rgba(92,44,22,.10); --radius:20px;
+}
+body.dark{
+  --bg:#1C1410; --bg2:#271C16; --card:#2C211A; --ink:#F3E6D4; --ink2:#D9C2A5; --muted:#B39C82;
+  --brown:#E3BF7E; --gold:#D8A95F; --gold2:#8A6230; --wine:#E39A8F; --line:#4A382B; --ok:#9CC98A;
+  --shadow:0 10px 30px rgba(0,0,0,.4);
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{font-size:var(--fs);-webkit-text-size-adjust:100%}
+body{font-family:"Segoe UI","Be Vietnam Pro",-apple-system,Roboto,"Helvetica Neue",Arial,sans-serif;background:var(--bg);color:var(--ink);line-height:1.7;min-height:100vh;transition:background .3s,color .3s;
+  background-image:radial-gradient(circle at 12% 0%,rgba(198,147,75,.13),transparent 40%),radial-gradient(circle at 100% 30%,rgba(122,30,26,.07),transparent 40%)}
+h1,h2,h3{font-family:"Cambria","Times New Roman","Palatino Linotype",serif;color:var(--brown);line-height:1.3;text-wrap:balance}
+button{font-family:inherit;font-size:.9rem;cursor:pointer}
+input,textarea,select{font-family:inherit;font-size:1rem;color:var(--ink)}
+.hidden{display:none!important}
+
+/* ===== THANH TIÊU ĐỀ ===== */
+header.top{position:sticky;top:0;z-index:50;background:linear-gradient(135deg,#5C2C16,#7A1E1A 60%,#5C2C16);color:#FDF8F2;
+  padding:calc(10px + env(safe-area-inset-top)) 18px 10px;display:flex;align-items:center;gap:12px;flex-wrap:wrap;border-bottom:3px solid var(--gold);box-shadow:0 6px 20px rgba(0,0,0,.18)}
+.brand{display:flex;align-items:center;gap:12px;cursor:pointer;flex:1;min-width:200px}
+.brand img{width:48px;height:48px;border-radius:12px;border:2px solid #E3BF7E}
+.brand b{font-family:"Cambria","Times New Roman",serif;font-size:1.25rem;letter-spacing:.5px;color:#FBE7C2;display:block;line-height:1.2}
+.brand small{font-size:.68rem;color:#E9CFA5;letter-spacing:1.5px;text-transform:uppercase}
+.tools{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.tbtn{background:rgba(253,248,242,.12);color:#FDF8F2;border:1.5px solid rgba(227,191,126,.6);border-radius:999px;padding:8px 14px;font-weight:600;white-space:nowrap}
+.tbtn:hover{background:rgba(253,248,242,.22)}
+.tbtn.gold{background:linear-gradient(135deg,#E3BF7E,#C6934B);color:#3B1A0B;border-color:#F5DDA8}
+.fsbox{display:flex;align-items:center;gap:6px;background:rgba(253,248,242,.12);border:1.5px solid rgba(227,191,126,.6);border-radius:999px;padding:4px 12px;font-size:.78rem;color:#FBE7C2}
+.fsbox input{width:96px;accent-color:#E3BF7E}
+
+/* ===== BỐ CỤC ===== */
+main{max-width:1180px;margin:0 auto;padding:22px 18px 40px}
+.hero{background:linear-gradient(135deg,var(--card),var(--bg2));border:1px solid var(--line);border-radius:var(--radius);padding:24px 26px;box-shadow:var(--shadow);margin-bottom:22px;position:relative;overflow:hidden}
+.hero:after{content:"❀";position:absolute;right:18px;top:-14px;font-size:7rem;color:var(--gold);opacity:.13}
+.hero h1{font-size:1.6rem;margin-bottom:6px}
+.path{display:flex;flex-wrap:wrap;gap:6px;margin-top:12px}
+.path span{background:var(--bg);border:1px solid var(--gold);color:var(--brown);border-radius:999px;padding:3px 12px;font-size:.78rem;font-weight:700}
+.path i{color:var(--gold);font-style:normal;align-self:center}
+.due{margin-top:14px;padding:12px 16px;border-radius:14px;background:rgba(198,147,75,.16);border:1px dashed var(--gold);font-weight:600}
+.row{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+.btn{border:none;border-radius:14px;padding:12px 20px;font-weight:700;background:linear-gradient(135deg,#7A1E1A,#5C2C16);color:#FDF8F2;box-shadow:0 6px 16px rgba(92,44,22,.25)}
+.btn.gold{background:linear-gradient(135deg,#E3BF7E,#C6934B);color:#3B1A0B}
+.btn.line{background:var(--card);color:var(--brown);border:1.5px solid var(--gold);box-shadow:none}
+.btn.sm{padding:8px 14px;font-size:.8rem;border-radius:12px}
+.btn:active{transform:scale(.98)}
+
+/* ===== TỦ SÁCH ===== */
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(270px,1fr));gap:18px}
+.book{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);overflow:hidden;box-shadow:var(--shadow);cursor:pointer;display:flex;flex-direction:column;transition:transform .2s}
+.book:hover{transform:translateY(-3px)}
+.cover{padding:20px 18px;color:#FDF8F2;min-height:150px;display:flex;flex-direction:column;justify-content:flex-end;position:relative;border-bottom:4px solid var(--gold)}
+.cover:before{content:"";position:absolute;inset:10px;border:1.5px solid rgba(227,191,126,.55);border-radius:12px}
+.cover h3{color:#FDF0D8;font-size:1.12rem;position:relative}
+.cover small{position:relative;color:#F1D9B0;font-size:.78rem}
+.book .body{padding:14px 18px 16px;flex:1;display:flex;flex-direction:column;gap:8px}
+.book .theme{font-size:.78rem;color:var(--muted);font-weight:600}
+.bar{height:8px;background:var(--bg2);border-radius:99px;overflow:hidden}
+.bar>div{height:100%;background:linear-gradient(90deg,var(--gold),var(--wine))}
+.tag{display:inline-block;font-size:.68rem;font-weight:700;padding:2px 10px;border-radius:99px;background:rgba(78,122,62,.15);color:var(--ok)}
+.add-card{border:2px dashed var(--gold);background:transparent;display:flex;align-items:center;justify-content:center;min-height:240px;text-align:center;color:var(--brown);font-weight:700;border-radius:var(--radius);cursor:pointer;padding:20px}
+
+/* ===== CHI TIẾT SÁCH ===== */
+.dhead{display:flex;gap:16px;align-items:flex-start;flex-wrap:wrap;margin-bottom:16px}
+.dhead h1{font-size:1.55rem}
+.tabs{display:flex;gap:8px;overflow-x:auto;padding-bottom:6px;margin-bottom:18px;scrollbar-width:thin;position:sticky;top:76px;z-index:20;background:var(--bg);padding-top:6px}
+.tab{flex:0 0 auto;border:1.5px solid var(--line);background:var(--card);color:var(--ink2);border-radius:14px;padding:10px 16px;font-weight:700;text-align:left;line-height:1.25}
+.tab small{display:block;font-weight:500;font-size:.68rem;color:var(--muted)}
+.tab.on{background:linear-gradient(135deg,#5C2C16,#7A1E1A);color:#FDF0D8;border-color:var(--gold)}
+.tab.on small{color:#E9CFA5}
+.card{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:22px 24px;box-shadow:var(--shadow);margin-bottom:18px}
+.card h2{font-size:1.2rem;margin-bottom:12px}
+.soul{font-family:"Cambria","Times New Roman",serif;font-size:1.15rem;font-style:italic;border-left:5px solid var(--gold);padding:14px 18px;background:rgba(198,147,75,.10);border-radius:0 14px 14px 0;color:var(--ink)}
+ol.ideas{list-style:none;counter-reset:i;display:flex;flex-direction:column;gap:10px}
+ol.ideas li{counter-increment:i;display:flex;gap:12px;padding:12px 14px;background:var(--bg);border:1px solid var(--line);border-radius:14px}
+ol.ideas li:before{content:counter(i);flex:0 0 34px;height:34px;border-radius:50%;background:linear-gradient(135deg,#E3BF7E,#C6934B);color:#3B1A0B;font-weight:800;display:flex;align-items:center;justify-content:center}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:18px}
+.box{padding:16px 18px;border-radius:16px;border:1px solid var(--line)}
+.box.p{background:rgba(122,30,26,.07)} .box.a{background:rgba(78,122,62,.10)}
+.experts{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:14px}
+.ex{background:var(--bg);border:1px solid var(--line);border-radius:16px;padding:14px 16px}
+.ex b{color:var(--brown);display:block;margin-bottom:4px}
+.lv{display:flex;gap:12px;align-items:flex-start;padding:12px 14px;border-radius:14px;border:1px solid var(--line);margin-bottom:10px;background:var(--bg);cursor:pointer}
+.lv.done{background:rgba(78,122,62,.12);border-color:var(--ok)}
+.lv .n{flex:0 0 auto;min-width:118px;font-weight:800;color:var(--brown)}
+.lv input{width:24px;height:24px;accent-color:var(--ok);margin-top:4px;flex:0 0 auto}
+.q{margin-bottom:16px}
+.q label{font-weight:700;display:block;margin-bottom:6px;color:var(--brown)}
+textarea{width:100%;min-height:110px;border:1.5px solid var(--line);border-radius:14px;padding:12px 14px;background:var(--bg);line-height:1.6;resize:vertical}
+textarea:focus,input[type=text]:focus{outline:none;border-color:var(--gold);box-shadow:0 0 0 3px rgba(198,147,75,.2)}
+.saved{font-size:.75rem;color:var(--ok);font-weight:600}
+/* Chế độ đầu giường */
+.bed{background:linear-gradient(160deg,#1E1612,#2B1E17);color:#EBDCC6;border-radius:var(--radius);padding:26px 26px;border:1px solid #4A382B}
+.bed h2{color:#E3BF7E}
+.bedtext{font-family:"Cambria","Times New Roman",serif;font-size:1.12rem;line-height:2}
+.bedtext span.cur{background:rgba(227,191,126,.25);border-radius:6px}
+.bed .ctl{display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin:16px 0}
+.bed select,.bed input[type=range]{accent-color:#E3BF7E}
+.bed select{background:#2C211A;color:#EBDCC6;border:1px solid #6B5440;border-radius:10px;padding:6px 10px;font-size:.8rem;max-width:240px}
+.rev{display:grid;grid-template-columns:repeat(4,1fr);gap:12px}
+.rv{border:1px solid var(--line);border-radius:16px;padding:14px;text-align:center;background:var(--bg)}
+.rv b{display:block;font-size:1.3rem;color:var(--brown)}
+.rv.ok{background:rgba(78,122,62,.13);border-color:var(--ok)} .rv.due{background:rgba(198,147,75,.2);border-color:var(--gold)}
+.chap{border:1px solid var(--line);border-radius:12px;margin-bottom:8px;background:var(--bg)}
+.chap summary{padding:10px 14px;font-weight:700;cursor:pointer;color:var(--brown)}
+.chap div{padding:0 14px 14px;white-space:pre-wrap;font-size:.92rem;max-height:420px;overflow:auto}
+/* Form nạp sách */
+.field{margin-bottom:14px}
+.field label{display:block;font-weight:700;margin-bottom:6px}
+.field input[type=text]{width:100%;padding:12px 14px;border:1.5px solid var(--line);border-radius:14px;background:var(--bg)}
+.drop{border:2px dashed var(--gold);border-radius:16px;padding:22px;text-align:center;background:rgba(198,147,75,.08);cursor:pointer}
+/* Modal */
+.modal{position:fixed;inset:0;background:rgba(30,18,10,.6);backdrop-filter:blur(3px);display:none;align-items:center;justify-content:center;padding:16px;z-index:100}
+.modal.on{display:flex}
+.mdl{background:var(--bg);border:2px solid var(--gold);border-radius:22px;max-width:720px;width:100%;max-height:88vh;overflow:auto;padding:22px 24px;box-shadow:0 20px 60px rgba(0,0,0,.35)}
+.mdl h2{margin-bottom:10px}
+.step{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:14px 16px;margin-bottom:12px}
+.toast{position:fixed;left:50%;bottom:calc(24px + env(safe-area-inset-bottom));transform:translateX(-50%);background:#3B2213;color:#FDF0D8;border:1.5px solid #C6934B;padding:12px 20px;border-radius:14px;font-weight:600;z-index:200;max-width:92vw;text-align:center;box-shadow:0 10px 30px rgba(0,0,0,.3)}
+footer{text-align:center;padding:26px 16px calc(30px + env(safe-area-inset-bottom));border-top:1px solid var(--line);color:var(--ink2);font-size:.85rem;background:linear-gradient(180deg,transparent,var(--bg2))}
+footer .sig{font-family:"Brush Script MT","Segoe Script",cursive;font-size:1.6rem;color:var(--gold)}
+@media (max-width:760px){
+  :root{--radius:16px}
+  header.top{padding-left:12px;padding-right:12px}
+  .brand img{width:40px;height:40px}
+  .tools{width:100%;justify-content:space-between}
+  .tbtn{padding:7px 11px;font-size:.72rem}
+  .fsbox input{width:70px}
+  main{padding:14px 12px 30px}
+  .two,.rev{grid-template-columns:1fr 1fr}
+  .two{grid-template-columns:1fr}
+  .card,.hero,.bed{padding:18px 16px}
+  .tabs{top:118px}
+  .lv{flex-wrap:wrap}.lv .n{min-width:0}
+}
+</style>
+</head>
+<body>
+<header class="top">
+  <div class="brand" onclick="goHome()">
+    <img src="icon-192.png" alt="Sách Trí Tuệ">
+    <div><b>Sách Trí Tuệ</b><small>Inner Mastery • Jenifer_DoNa</small></div>
+  </div>
+  <div class="tools">
+    <button class="tbtn gold" id="btnInstall" onclick="installApp()">⬇️ Cài Đặt Ứng Dụng</button>
+    <button class="tbtn" onclick="toggleDark()" id="btnDark">🌙 Ban Đêm</button>
+    <label class="fsbox" title="Cỡ chữ">A<input type="range" min="18" max="28" step="1" id="fsRange" oninput="setFont(this.value)"><b>A</b> <span id="fsVal">20</span></label>
+    <button class="tbtn" onclick="openModal('mGuide')">❔ Hướng Dẫn</button>
+  </div>
+</header>
+
+<main>
+  <!-- ============ TỦ SÁCH ============ -->
+  <section id="vHome">
+    <div class="hero">
+      <h1>Tủ Sách Tinh Hoa — Khai Mở Người Thầy Bên Trong</h1>
+      <p>Mỗi cuốn sách là một hành trình chuyển hóa. Chọn một cuốn sách để bắt đầu với 4 chế độ: Tinh Hoa Nhanh, Giải Mã Chuyên Sâu, Người Thầy Bên Trong và Bài Đọc Đầu Giường.</p>
+      <div class="path" id="pathBar"></div>
+      <div class="due hidden" id="dueBox"></div>
+      <div class="row" style="margin-top:14px">
+        <button class="btn" onclick="showView('vAdd')">➕ Nạp Sách Mới</button>
+        <button class="btn line" onclick="exportData()">💾 Xuất File Sao Lưu</button>
+        <button class="btn line" onclick="document.getElementById('importFile').click()">📂 Nhập File Sao Lưu</button>
+        <input type="file" id="importFile" accept=".json,application/json" class="hidden" onchange="importData(this)">
+      </div>
+    </div>
+    <div class="grid" id="bookGrid"></div>
+  </section>
+
+  <!-- ============ CHI TIẾT SÁCH ============ -->
+  <section id="vBook" class="hidden">
+    <div class="dhead">
+      <button class="btn line sm" onclick="goHome()">← Tủ sách</button>
+      <div style="flex:1;min-width:220px">
+        <h1 id="bTitle"></h1>
+        <div style="color:var(--ink2);font-weight:600" id="bMeta"></div>
+      </div>
+      <button class="btn line sm hidden" id="btnDelBook" onclick="deleteBook()">🗑️ Xóa sách</button>
+    </div>
+    <div class="tabs" id="tabs">
+      <button class="tab" data-m="1" onclick="setMode(1)">⚡ 1. Tinh Hoa Nhanh<small>Quick Wisdom</small></button>
+      <button class="tab" data-m="2" onclick="setMode(2)">🏛️ 2. Giải Mã Chuyên Sâu<small>Hội đồng 7 chuyên gia</small></button>
+      <button class="tab" data-m="3" onclick="setMode(3)">🕯️ 3. Người Thầy Bên Trong<small>Inner Teacher</small></button>
+      <button class="tab" data-m="4" onclick="setMode(4)">🌙 4. Bài Đọc Đầu Giường<small>Bedside Wisdom</small></button>
+    </div>
+    <div id="modeBox"></div>
+  </section>
+
+  <!-- ============ NẠP SÁCH ============ -->
+  <section id="vAdd" class="hidden">
+    <div class="dhead"><button class="btn line sm" onclick="goHome()">← Tủ sách</button><h1 style="flex:1">Nạp Sách Mới Vào Tủ Tinh Hoa</h1></div>
+    <div class="card">
+      <p style="margin-bottom:14px;color:var(--ink2)">Dán trích đoạn văn bản hoặc tải lên tệp <b>.txt</b>, <b>.md</b>, <b>.pdf</b>. Ứng dụng tự động chia chương, chắt lọc ý chính và tạo hồ sơ trí tuệ 4 chế độ — chạy hoàn toàn trên máy, không cần mạng.</p>
+      <div class="two">
+        <div class="field"><label>Tên sách</label><input type="text" id="inTitle" placeholder="Ví dụ: Hiểu Về Trái Tim"></div>
+        <div class="field"><label>Tác giả</label><input type="text" id="inAuthor" placeholder="Ví dụ: Minh Niệm"></div>
+      </div>
+      <div class="field">
+        <label>Tải tệp sách (.txt, .md, .pdf)</label>
+        <div class="drop" onclick="document.getElementById('inFile').click()">
+          <div style="font-size:2rem">📂</div>
+          <b id="inFileName">Chạm để chọn tệp từ máy tính hoặc điện thoại</b>
+          <input type="file" id="inFile" accept=".txt,.md,.pdf,text/plain,application/pdf" class="hidden" onchange="readBookFile(this)">
+        </div>
+      </div>
+      <div class="field"><label>Hoặc dán nội dung / trích đoạn sách</label><textarea id="inText" style="min-height:220px" placeholder="Dán nội dung sách vào đây. Mẹo: các dòng bắt đầu bằng “Chương …”, “Phần …” hoặc “# …” sẽ được nhận diện là chương mới."></textarea></div>
+      <div class="row"><button class="btn" id="btnBuild" onclick="buildBook()">✨ Tạo Hồ Sơ Trí Tuệ</button><span id="buildStatus" style="color:var(--muted)"></span></div>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="sig">Jenifer_DoNa</div>
+  <div>© Sách Trí Tuệ — Đọc → Hiểu → Thấu → Ngộ → Hành → Chuyển Hóa → Tự Dẫn Dắt</div>
+  <div style="margin-top:6px;font-weight:600">💛 Rất vui được đồng hành cùng Bạn - kết nối yêu thương qua Tel/Zalo: <a href="tel:0902652225" style="color:var(--wine)">0902.65.2225</a> - Ms Ngân</div>
+</footer>
+
+<!-- ============ HƯỚNG DẪN CÀI ĐẶT ============ -->
+<div class="modal" id="mGuide" onclick="if(event.target===this)closeModal('mGuide')">
+  <div class="mdl">
+    <h2>📲 Hướng Dẫn Cài Đặt &amp; Sử Dụng</h2>
+    <div class="step"><b>🤖 Điện thoại Android (Samsung, Oppo… dùng Chrome):</b><br>1. Mở đường link ứng dụng bằng <b>Chrome</b>.<br>2. Bấm nút <b>“⬇️ Cài Đặt Ứng Dụng”</b> trên thanh tiêu đề, hoặc chạm <b>⋮</b> góc trên phải → <b>“Thêm vào màn hình chính”</b> / <b>“Cài đặt ứng dụng”</b>.<br>3. Bấm <b>Cài đặt</b>. Biểu tượng hoa sen vàng xuất hiện ngoài màn hình chính.</div>
+    <div class="step"><b>🍎 iPhone / iPad (dùng Safari):</b><br>1. Mở đường link bằng <b>Safari</b> (nếu mở trong Zalo, chạm ••• → <b>Mở bằng trình duyệt</b>).<br>2. Chạm nút <b>Chia sẻ</b> (ô vuông có mũi tên ⬆️) ở cạnh dưới.<br>3. Kéo xuống chọn <b>“Thêm vào MH chính”</b> → <b>Thêm</b>.</div>
+    <div class="step"><b>💻 Máy tính Windows (Chrome / Edge):</b><br>Bấm biểu tượng <b>Cài đặt ⊕</b> ở cuối thanh địa chỉ, hoặc nút <b>“⬇️ Cài Đặt Ứng Dụng”</b>. Ứng dụng mở thành cửa sổ riêng, gọn nhẹ.</div>
+    <div class="step"><b>📚 4 bước dùng nhanh:</b><br>① Chọn một cuốn sách trong Tủ Sách → ② Đọc <b>Tinh Hoa Nhanh</b> và làm hành động 24 giờ → ③ Viết nhật ký ở <b>Người Thầy Bên Trong</b> → ④ Tối nghe <b>Bài Đọc Đầu Giường</b> và bấm <b>“Bắt đầu lịch ôn 1-7-30-90”</b>.</div>
+    <div class="step"><b>🔄 Đồng bộ máy tính ↔ điện thoại:</b><br>Nhật ký, tiến độ và sách tự nạp được lưu ngay trên thiết bị. Bấm <b>“💾 Xuất File Sao Lưu”</b> trên máy này, gửi tệp .json qua Zalo, rồi bấm <b>“📂 Nhập File Sao Lưu”</b> trên máy kia.</div>
+    <div class="row" style="justify-content:flex-end"><button class="btn" onclick="closeModal('mGuide')">Đã hiểu</button></div>
+  </div>
+</div>
+
+<script src="books-data.js"></script>
+<script>
+/* ===================== LƯU TRỮ CỤC BỘ ===================== */
+const KEY = "sachTriTue_v1";
+const DB = Object.assign({ userBooks: [], journals: {}, progress: {}, reviews: {}, settings: { font: 20, dark: false } },
+  JSON.parse(localStorage.getItem(KEY) || "{}"));
+function save() { localStorage.setItem(KEY, JSON.stringify(DB)); }
+const $ = (id) => document.getElementById(id);
+const esc = (s) => String(s ?? "").replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
+function toast(msg) { const t = document.createElement("div"); t.className = "toast"; t.textContent = msg; document.body.appendChild(t); setTimeout(() => t.remove(), 3200); }
+function openModal(id) { $(id).classList.add("on"); }
+function closeModal(id) { $(id).classList.remove("on"); }
+const allBooks = () => [...window.SACH_BUILTIN, ...DB.userBooks];
+const findBook = (id) => allBooks().find((b) => b.id === id);
+let CUR = null, MODE = 1;
+
+/* ===================== CÀI ĐẶT GIAO DIỆN ===================== */
+function setFont(v) { DB.settings.font = +v; document.documentElement.style.setProperty("--fs", v + "px"); $("fsVal").textContent = v; $("fsRange").value = v; save(); }
+function toggleDark(force) {
+  DB.settings.dark = typeof force === "boolean" ? force : !DB.settings.dark;
+  document.body.classList.toggle("dark", DB.settings.dark);
+  $("btnDark").textContent = DB.settings.dark ? "☀️ Ban Ngày" : "🌙 Ban Đêm"; save();
+}
+let deferredPrompt = null;
+window.addEventListener("beforeinstallprompt", (e) => { e.preventDefault(); deferredPrompt = e; });
+window.addEventListener("appinstalled", () => { toast("🎉 Đã cài đặt Sách Trí Tuệ!"); $("btnInstall").classList.add("hidden"); });
+async function installApp() {
+  if (deferredPrompt) { deferredPrompt.prompt(); await deferredPrompt.userChoice; deferredPrompt = null; }
+  else openModal("mGuide");
+}
+
+/* ===================== ĐIỀU HƯỚNG ===================== */
+function showView(v) { ["vHome", "vBook", "vAdd"].forEach((x) => $(x).classList.toggle("hidden", x !== v)); window.scrollTo({ top: 0, behavior: "smooth" }); stopSpeak(); }
+function goHome() { renderHome(); showView("vHome"); }
+
+/* ===================== TỦ SÁCH ===================== */
+const REVIEW_DAYS = [1, 7, 30, 90];
+const dayMs = 86400000;
+const today0 = () => { const d = new Date(); d.setHours(0, 0, 0, 0); return d.getTime(); };
+function progressPct(id) { const p = DB.progress[id] || []; return Math.round((p.filter(Boolean).length / 7) * 100); }
+function dueList() {
+  const out = [];
+  for (const [id, r] of Object.entries(DB.reviews)) {
+    REVIEW_DAYS.forEach((d, i) => { if (!r.done[i] && r.start + d * dayMs <= today0()) { const b = findBook(id); if (b) out.push(b.title + " (mốc " + d + " ngày)"); } });
+  }
+  return out;
+}
+function renderHome() {
+  $("pathBar").innerHTML = window.SACH_LEVELS.map((l, i) => (i ? "<i>→</i>" : "") + `<span>${l.icon} ${l.name}</span>`).join("");
+  const due = dueList();
+  $("dueBox").classList.toggle("hidden", !due.length);
+  $("dueBox").innerHTML = "🔔 Hôm nay cần ôn tập: " + due.map(esc).join(" • ");
+  const g = $("bookGrid");
+  g.innerHTML = allBooks().map((b) => `
+    <div class="book" onclick="openBook('${b.id}')">
+      <div class="cover" style="background:linear-gradient(150deg,${b.cover || "#5C2C16"},#2B1409)"><small>${esc(b.author)}${b.year ? " • " + b.year : ""}</small><h3>${esc(b.title)}</h3></div>
+      <div class="body">
+        <div class="theme">${esc(b.theme || "")} ${b.user ? '<span class="tag">Sách tự nạp</span>' : ""}</div>
+        <div style="font-size:.85rem;color:var(--ink2);display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden">${esc(b.soul)}</div>
+        <div style="margin-top:auto;font-size:.72rem;color:var(--muted);font-weight:700">Hành trình chuyển hóa: ${progressPct(b.id)}%</div>
+        <div class="bar"><div style="width:${progressPct(b.id)}%"></div></div>
+      </div>
+    </div>`).join("") + `<div class="add-card" onclick="showView('vAdd')"><div><div style="font-size:2.4rem">➕</div>Nạp sách mới<br><small style="font-weight:500;color:var(--muted)">.txt • .md • .pdf • dán văn bản</small></div></div>`;
+}
+
+/* ===================== CHI TIẾT SÁCH & 4 CHẾ ĐỘ ===================== */
+function openBook(id) {
+  CUR = findBook(id); if (!CUR) return;
+  $("bTitle").textContent = CUR.title;
+  $("bMeta").textContent = `✍️ ${CUR.author}${CUR.year ? " • " + CUR.year : ""} — ${CUR.theme || ""}`;
+  $("btnDelBook").classList.toggle("hidden", !CUR.user);
+  showView("vBook"); setMode(1);
+}
+function setMode(m) {
+  MODE = m; stopSpeak();
+  document.querySelectorAll(".tab").forEach((t) => t.classList.toggle("on", +t.dataset.m === m));
+  const b = CUR, box = $("modeBox");
+  if (m === 1) box.innerHTML = mode1(b);
+  if (m === 2) box.innerHTML = mode2(b);
+  if (m === 3) box.innerHTML = mode3(b);
+  if (m === 4) { box.innerHTML = mode4(b); initVoices(); }
+}
+function mode1(b) {
+  const chaps = (b.chapters || []).length ? `<div class="card"><h2>📑 Mục lục ${b.chapters.length} chương đã chia tự động</h2>${b.chapters.map((c, i) => `<details class="chap"><summary>${esc(c.title)}</summary><div>${esc(c.text)}</div></details>`).join("")}</div>` : "";
+  return `
+  <div class="card"><h2>🌺 Linh hồn cuốn sách</h2><div class="soul">${esc(b.soul)}</div></div>
+  <div class="card"><h2>💎 5 tư tưởng cốt lõi</h2><ol class="ideas">${b.coreIdeas.map((x) => `<li><span>${esc(x)}</span></li>`).join("")}</ol></div>
+  <div class="two">
+    <div class="box p"><h2 style="font-size:1.1rem">🧭 1 nguyên tắc sống</h2><p style="font-weight:600">${esc(b.principle)}</p></div>
+    <div class="box a"><h2 style="font-size:1.1rem">👣 Hành động thực hành trong 24 giờ</h2><p>${esc(b.action24h)}</p></div>
+  </div>${chaps}`;
+}
+function mode2(b) {
+  const p = DB.progress[b.id] || [];
+  return `
+  <div class="card"><h2>🏛️ Hội đồng 7 chuyên gia phân tích đa chiều</h2>
+    <div class="experts">${b.experts.map((e) => `<div class="ex"><b>${e.icon} ${esc(e.role)}</b>${esc(e.insight)}</div>`).join("")}</div></div>
+  <div class="card"><h2>🪷 Lộ trình 7 cấp độ chuyển hóa</h2>
+    <p style="color:var(--muted);margin-bottom:12px">Chạm vào từng cấp độ để đánh dấu đã hoàn thành. Tiến độ: <b id="pgTxt">${progressPct(b.id)}%</b></p>
+    <div class="bar" style="margin-bottom:14px"><div id="pgBar" style="width:${progressPct(b.id)}%"></div></div>
+    ${window.SACH_LEVELS.map((l, i) => `<label class="lv ${p[i] ? "done" : ""}" id="lv${i}"><input type="checkbox" ${p[i] ? "checked" : ""} onchange="toggleLevel(${i},this.checked)"><span class="n">${l.icon} ${i + 1}. ${l.name}</span><span>${esc(b.levels[i] || "")}</span></label>`).join("")}
+  </div>`;
+}
+function toggleLevel(i, v) {
+  const p = DB.progress[CUR.id] || (DB.progress[CUR.id] = []); p[i] = v; save();
+  $("lv" + i).classList.toggle("done", v); $("pgTxt").textContent = progressPct(CUR.id) + "%"; $("pgBar").style.width = progressPct(CUR.id) + "%";
+  if (progressPct(CUR.id) === 100) toast("🦋 Chúc mừng! Bạn đã đi trọn 7 cấp độ — từ Đọc đến Tự Dẫn Dắt.");
+}
+function mode3(b) {
+  const j = DB.journals[b.id] || {};
+  return `
+  <div class="card"><h2>🕯️ Khai vấn Người Thầy Bên Trong — Câu hỏi tự phản tỉnh Socrates</h2>
+    <p style="color:var(--muted);margin-bottom:16px">Không có câu trả lời đúng hay sai. Hãy viết chậm, thành thật với chính mình. Nhật ký tự động lưu trên máy này.</p>
+    ${b.socratic.map((q, i) => `<div class="q"><label>${i + 1}. ${esc(q)}</label><textarea data-i="${i}" oninput="saveJournal(${i},this.value)" placeholder="Chiêm nghiệm của tôi...">${esc((j[i] || {}).text || "")}</textarea><span class="saved" id="sv${i}">${(j[i] || {}).at ? "✓ Đã lưu " + new Date(j[i].at).toLocaleString("vi-VN") : ""}</span></div>`).join("")}
+    <div class="q"><label>✍️ Nhật ký tự do — điều tôi ngộ ra hôm nay</label><textarea oninput="saveJournal('free',this.value)" placeholder="Hôm nay tôi nhận ra...">${esc((j.free || {}).text || "")}</textarea><span class="saved" id="svfree">${(j.free || {}).at ? "✓ Đã lưu" : ""}</span></div>
+    <div class="row"><button class="btn line" onclick="exportData()">💾 Xuất File Sao Lưu (.json)</button><button class="btn line" onclick="$('importFile').click()">📂 Nhập File Sao Lưu</button></div>
+  </div>`;
+}
+let jTimer = {};
+function saveJournal(i, v) {
+  const j = DB.journals[CUR.id] || (DB.journals[CUR.id] = {});
+  j[i] = { text: v, at: Date.now() };
+  clearTimeout(jTimer[i]); jTimer[i] = setTimeout(() => { save(); const s = $("sv" + i); if (s) s.textContent = "✓ Đã lưu " + new Date().toLocaleTimeString("vi-VN"); }, 400);
+}
+function mode4(b) {
+  const sentences = splitSentences(b.bedside);
+  return `
+  <div class="bed">
+    <h2>🌙 Bài đọc đầu giường — ${esc(b.title)}</h2>
+    <div class="ctl">
+      <button class="btn gold sm" onclick="speak()">▶️ Đọc cho tôi nghe</button>
+      <button class="btn line sm" onclick="pauseSpeak()" id="btnPause">⏸️ Tạm dừng</button>
+      <button class="btn line sm" onclick="stopSpeak()">⏹️ Dừng</button>
+      <label style="font-size:.8rem">Tốc độ <input type="range" min="0.7" max="1.5" step="0.1" value="${DB.settings.rate || 0.9}" id="rate" oninput="DB.settings.rate=+this.value;$('rateV').textContent=this.value+'x';save()"> <b id="rateV">${DB.settings.rate || 0.9}x</b></label>
+      <select id="voiceSel" onchange="DB.settings.voice=this.value;save()"></select>
+    </div>
+    <div class="bedtext" id="bedText">${sentences.map((s, i) => `<span id="s${i}">${esc(s)} </span>`).join("")}</div>
+    <p style="font-size:.78rem;color:#B39C82;margin-top:12px" id="voiceNote"></p>
+  </div>
+  <div class="card" style="margin-top:18px"><h2>🔔 Lịch ôn tập ghi nhớ 1 – 7 – 30 – 90 ngày</h2>${reviewHtml(b)}</div>`;
+}
+function reviewHtml(b) {
+  const r = DB.reviews[b.id];
+  if (!r) return `<p style="margin-bottom:12px;color:var(--ink2)">Ôn lại đúng lúc giúp tri thức chuyển từ trí nhớ ngắn hạn sang dài hạn và thành nếp sống.</p><button class="btn" onclick="startReview()">🌱 Bắt đầu lịch ôn 1-7-30-90 từ hôm nay</button>`;
+  return `<div class="rev">${REVIEW_DAYS.map((d, i) => {
+    const at = r.start + d * dayMs, left = Math.round((at - today0()) / dayMs);
+    const cls = r.done[i] ? "ok" : left <= 0 ? "due" : "";
+    const st = r.done[i] ? "✅ Đã ôn" : left <= 0 ? "🔔 Đến hạn ôn" : `Còn ${left} ngày`;
+    return `<div class="rv ${cls}"><b>${d} ngày</b><div style="font-size:.8rem">${new Date(at).toLocaleDateString("vi-VN")}</div><div style="font-weight:700;margin:4px 0">${st}</div>${!r.done[i] && left <= 0 ? `<button class="btn sm" onclick="markReview(${i})">Đã ôn xong</button>` : ""}</div>`;
+  }).join("")}</div><div class="row" style="margin-top:12px"><button class="btn line sm" onclick="delete DB.reviews[CUR.id];save();setMode(4)">↺ Đặt lại lịch</button></div>`;
+}
+function startReview() { DB.reviews[CUR.id] = { start: today0(), done: [false, false, false, false] }; save(); setMode(4); toast("🌱 Đã tạo lịch ôn tập. Ứng dụng sẽ nhắc bạn trên Tủ Sách khi đến hạn."); }
+function markReview(i) { DB.reviews[CUR.id].done[i] = true; save(); setMode(4); toast("✅ Tuyệt vời! Tri thức đang bén rễ sâu hơn."); }
+
+/* ===================== GIỌNG ĐỌC TIẾNG VIỆT (Web Speech API) ===================== */
+const synth = window.speechSynthesis;
+let speakQueue = [], speakIdx = 0, paused = false;
+function initVoices() {
+  if (!synth) { $("voiceNote").textContent = "Trình duyệt này chưa hỗ trợ giọng đọc."; return; }
+  const fill = () => {
+    const vs = synth.getVoices(), sel = $("voiceSel"); if (!sel) return;
+    const vi = vs.filter((v) => /^vi/i.test(v.lang));
+    const list = vi.length ? vi : vs;
+    sel.innerHTML = list.map((v) => `<option value="${esc(v.name)}" ${v.name === DB.settings.voice ? "selected" : ""}>${esc(v.name)} (${v.lang})</option>`).join("");
+    $("voiceNote").textContent = vi.length ? `🎙️ Đã tìm thấy ${vi.length} giọng tiếng Việt trên thiết bị.` : "⚠️ Thiết bị chưa có giọng tiếng Việt. Android: Cài đặt → Chuyển văn bản thành giọng nói → tải gói Tiếng Việt. Windows: Settings → Time & Language → Speech → thêm Tiếng Việt.";
+  };
+  fill(); synth.onvoiceschanged = fill;
+}
+function splitSentences(t) { return String(t || "").match(/[^.!?…]+[.!?…]+["”']?|[^.!?…]+$/g)?.map((s) => s.trim()).filter(Boolean) || []; }
+function speak() {
+  if (!synth) return toast("Trình duyệt chưa hỗ trợ giọng đọc.");
+  if (paused) { synth.resume(); paused = false; return; }
+  stopSpeak(); speakQueue = splitSentences(CUR.bedside); speakIdx = 0; speakNext();
+}
+function speakNext() {
+  document.querySelectorAll(".bedtext span").forEach((s) => s.classList.remove("cur"));
+  if (speakIdx >= speakQueue.length) return;
+  const u = new SpeechSynthesisUtterance(speakQueue[speakIdx]);
+  u.lang = "vi-VN"; u.rate = +(DB.settings.rate || 0.9);
+  const v = synth.getVoices().find((x) => x.name === ($("voiceSel") || {}).value) || synth.getVoices().find((x) => /^vi/i.test(x.lang));
+  if (v) u.voice = v;
+  const el = $("s" + speakIdx); if (el) { el.classList.add("cur"); el.scrollIntoView({ block: "center", behavior: "smooth" }); }
+  u.onend = () => { speakIdx++; speakNext(); };
+  synth.speak(u);
+}
+function pauseSpeak() { if (synth && synth.speaking) { synth.pause(); paused = true; } }
+function stopSpeak() { if (synth) { speakQueue = []; synth.cancel(); paused = false; } document.querySelectorAll(".bedtext span").forEach((s) => s.classList.remove("cur")); }
+
+/* ===================== SAO LƯU / ĐỒNG BỘ ===================== */
+function exportData() {
+  const blob = new Blob([JSON.stringify({ app: "SachTriTue", version: 1, exportedAt: new Date().toISOString(), data: DB }, null, 2)], { type: "application/json" });
+  const a = document.createElement("a"); a.href = URL.createObjectURL(blob);
+  a.download = "SachTriTue_SaoLuu_" + new Date().toISOString().slice(0, 10) + ".json"; a.click();
+  toast("💾 Đã xuất file sao lưu. Gửi file này sang thiết bị khác rồi bấm “Nhập File Sao Lưu”.");
+}
+function importData(inp) {
+  const f = inp.files[0]; if (!f) return;
+  const r = new FileReader();
+  r.onload = () => {
+    try {
+      const d = JSON.parse(r.result).data; if (!d) throw 0;
+      const ids = new Set(DB.userBooks.map((b) => b.id));
+      (d.userBooks || []).forEach((b) => { if (!ids.has(b.id)) DB.userBooks.push(b); });
+      for (const k of ["journals", "progress", "reviews"]) Object.assign(DB[k], d[k] || {});
+      save(); renderHome(); toast("📂 Đã nhập và hợp nhất dữ liệu sao lưu thành công!");
+    } catch { toast("⚠️ Tệp sao lưu không hợp lệ."); }
+    inp.value = "";
+  };
+  r.readAsText(f, "utf-8");
+}
+
+/* ===================== NẠP SÁCH TỰ ĐỘNG ===================== */
+async function loadPdfJs() {
+  if (window.pdfjsLib) return window.pdfjsLib;
+  await new Promise((ok, err) => { const s = document.createElement("script"); s.src = "lib/pdf.min.js"; s.onload = ok; s.onerror = () => { s.remove(); const c = document.createElement("script"); c.src = "https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js"; c.onload = ok; c.onerror = err; document.head.appendChild(c); }; document.head.appendChild(s); });
+  window.pdfjsLib.GlobalWorkerOptions.workerSrc = window.__PDF_WORKER_SRC__ || (location.protocol === "file:" ? "https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.worker.min.js" : "lib/pdf.worker.min.js");
+  return window.pdfjsLib;
+}
+async function readBookFile(inp) {
+  const f = inp.files[0]; if (!f) return;
+  $("inFileName").textContent = "⏳ Đang đọc: " + f.name;
+  if (!$("inTitle").value) $("inTitle").value = f.name.replace(/\.[^.]+$/, "").replace(/[_-]+/g, " ");
+  try {
+    let text = "";
+    if (/\.pdf$/i.test(f.name)) {
+      const lib = await loadPdfJs();
+      const pdf = await lib.getDocument({ data: await f.arrayBuffer() }).promise;
+      for (let p = 1; p <= pdf.numPages; p++) {
+        const c = await (await pdf.getPage(p)).getTextContent();
+        let line = "", lastY = null;
+        c.items.forEach((it) => { const y = it.transform[5]; if (lastY !== null && Math.abs(y - lastY) > 5) line += "\n"; line += it.str; lastY = y; });
+        text += line + "\n\n";
+        $("inFileName").textContent = `⏳ Đang đọc trang ${p}/${pdf.numPages}…`;
+      }
+    } else text = await f.text();
+    $("inText").value = text.trim();
+    $("inFileName").textContent = `✅ Đã đọc ${f.name} — ${text.split(/\s+/).length.toLocaleString("vi-VN")} từ`;
+  } catch (e) { $("inFileName").textContent = "⚠️ Không đọc được tệp. Với PDF dạng ảnh scan, hãy dán văn bản trực tiếp."; }
+}
+const STOP = new Set("và là của có những các một được trong cho không người này đó với để khi thì mà như đã sẽ đang rằng từ ra vào lại cũng nên nhưng hay hoặc vì bởi nếu thế nào gì ai đâu rất nhiều ít hơn nhất về theo trên dưới sau trước nhau mình ta chúng tôi bạn họ anh chị em ông bà nó cái việc điều sự đến đi làm biết thấy muốn phải cần hãy chỉ còn vẫn đều luôn mỗi bao giờ lúc này kia ấy thật quá vậy nữa thêm the and of to a in is that it for you".split(" "));
+function words(s) { return s.toLowerCase().normalize("NFC").match(/[\p{L}\p{N}]+/gu) || []; }
+function splitChapters(text) {
+  const lines = text.split(/\r?\n/), re = /^\s*(#{1,3}\s+.+|(chương|chapter|phần|bài|mục|tiết)\s+([0-9]+|[ivxlcdm]+|[\p{L}]+)\b.*)$/iu;
+  const chaps = []; let cur = null;
+  lines.forEach((ln) => {
+    if (re.test(ln) && ln.trim().length < 120) { cur = { title: ln.replace(/^#+\s*/, "").trim(), text: "" }; chaps.push(cur); }
+    else { if (!cur) { cur = { title: "Mở đầu", text: "" }; chaps.push(cur); } cur.text += ln + "\n"; }
+  });
+  let out = chaps.filter((c) => c.text.trim().length > 40);
+  if (out.length < 2) {
+    const w = text.split(/\s+/), size = 1200; out = [];
+    for (let i = 0; i < w.length; i += size) out.push({ title: `Phần ${out.length + 1}`, text: w.slice(i, i + size).join(" ") });
+  }
+  return out.map((c) => ({ title: c.title, text: c.text.trim() }));
+}
+function analyze(text) {
+  const sents = splitSentences(text.replace(/\s+/g, " ")).filter((s) => { const n = words(s).length; return n >= 8 && n <= 60; });
+  const freq = {}, bi = {};
+  words(text).forEach((w, i, a) => {
+    if (!STOP.has(w) && w.length > 1 && !/^\d+$/.test(w)) freq[w] = (freq[w] || 0) + 1;
+    if (i && !STOP.has(w) && !STOP.has(a[i - 1])) { const k = a[i - 1] + " " + w; bi[k] = (bi[k] || 0) + 1; }
+  });
+  const scored = sents.map((s, idx) => { const ws = words(s); const sc = ws.reduce((t, w) => t + (freq[w] || 0), 0) / Math.sqrt(ws.length); return { s, idx, sc: sc * (idx < sents.length * 0.1 ? 1.15 : 1) }; }).sort((a, b) => b.sc - a.sc);
+  const picked = [], seen = new Set();
+  for (const x of scored) { const key = words(x.s).slice(0, 6).join(" "); if (seen.has(key)) continue; seen.add(key); picked.push(x); if (picked.length >= 12) break; }
+  const keys = Object.entries(bi).filter(([, n]) => n > 1).sort((a, b) => b[1] - a[1]).map(([k]) => k).slice(0, 6);
+  const singles = Object.entries(freq).sort((a, b) => b[1] - a[1]).map(([k]) => k).slice(0, 6);
+  const kw = (keys.length >= 3 ? keys : singles).slice(0, 5);
+  const principle = scored.find((x) => /\b(hãy|cần|phải|nên|đừng)\b/i.test(x.s)) || scored[0];
+  return { picked, kw, principle: principle ? principle.s : "", sents };
+}
+function buildBook() {
+  const title = $("inTitle").value.trim(), author = $("inAuthor").value.trim() || "Chưa rõ tác giả", text = $("inText").value.trim();
+  if (!title) return toast("Vui lòng nhập tên sách.");
+  if (words(text).length < 80) return toast("Nội dung quá ngắn — hãy dán ít nhất vài đoạn văn (khoảng 80 từ trở lên).");
+  $("buildStatus").textContent = "⏳ Đang chia chương và chắt lọc tinh hoa…";
+  setTimeout(() => {
+    const A = analyze(text), top = A.picked.map((x) => x.s), kw = A.kw.length ? A.kw : ["trí tuệ", "bản thân", "cuộc sống"];
+    const K = (i) => kw[i % kw.length];
+    const core = A.picked.slice(0, 5).sort((a, b) => a.idx - b.idx).map((x) => x.s);
+    while (core.length < 5) core.push(`Suy ngẫm sâu về “${K(core.length)}” và liên hệ với trải nghiệm của chính mình.`);
+    const book = {
+      id: "u-" + Date.now().toString(36), user: true, title, author, year: "", cover: ["#7A1E1A", "#5C2C16", "#3F5A2E", "#6B3A6E", "#2E5A57", "#8A5A1F"][DB.userBooks.length % 6],
+      theme: "Từ khóa: " + kw.slice(0, 3).join(" • "),
+      soul: top[0] || `Cuốn sách mời gọi ta nhìn lại “${K(0)}” bằng con mắt tỉnh thức hơn.`,
+      coreIdeas: core,
+      principle: A.principle || `Sống thật với điều mình học được về “${K(0)}”, mỗi ngày một chút.`,
+      action24h: `Trong 24 giờ tới, chọn một ý tưởng về “${K(0)}” trong sách và thực hành nó trong một tình huống cụ thể. Tối nay viết 3 dòng: mình đã làm gì, cảm nhận ra sao, điều gì cần điều chỉnh.`,
+      experts: [
+        { role: "Triết gia", icon: "🏛️", insight: `Câu hỏi nền tảng mà cuốn sách đặt ra xoay quanh “${K(0)}”: điều gì là bản chất, điều gì chỉ là bề mặt? Hãy đọc chậm để thấy giá trị sống ẩn sau từng lập luận.` },
+        { role: "Nhà Tâm lý học", icon: "🧠", insight: `Chủ đề “${K(1)}” chạm tới cảm xúc và niềm tin bên trong. Nhận diện phản ứng cảm xúc của chính mình khi đọc là chìa khóa để hiểu sâu.` },
+        { role: "Nhà Lãnh đạo", icon: "👑", insight: `Áp dụng “${K(2)}” vào việc dẫn dắt đội ngũ hoặc gia đình: tấm gương sống mạnh hơn mọi lời giảng giải.` },
+        { role: "Chuyên gia Hành vi", icon: "⚙️", insight: `Biến ý tưởng thành thói quen: gắn một hành động nhỏ về “${K(0)}” vào sinh hoạt có sẵn mỗi ngày trong 21 ngày.` },
+        { role: "Người tìm Lẽ sống", icon: "🕯️", insight: `“${K(1)}” không chỉ là kiến thức — đó có thể là một phần ý nghĩa giúp ta sống trọn vẹn hơn.` },
+        { role: "Người Thầy", icon: "📚", insight: `Cách học sâu nhất là dạy lại: hãy chia sẻ ý chính về “${K(2)}” cho một người khác trong tuần này.` },
+        { role: "Chuyên gia Chuyển hóa", icon: "🦋", insight: `So sánh con người mình trước và sau khi đọc: điều gì về “${K(3)}” đã thay đổi trong cách nghĩ và cách sống?` }
+      ],
+      levels: [
+        `Đọc trọn ${"các chương"} và đánh dấu những đoạn chạm đến bạn nhất.`,
+        `Hiểu 5 tư tưởng cốt lõi, diễn đạt lại bằng lời của chính mình.`,
+        `Thấu: tìm một trải nghiệm thật trong đời bạn minh họa cho “${K(0)}”.`,
+        `Ngộ: viết ra một điều bạn vừa nhận ra mà trước đây chưa từng thấy.`,
+        `Hành: thực hành nguyên tắc sống của sách mỗi ngày trong 7 ngày.`,
+        `Chuyển hóa: ghi nhận một thay đổi cụ thể trong thói quen hoặc mối quan hệ.`,
+        `Tự dẫn dắt: chia sẻ bài học và đồng hành cùng một người khác áp dụng.`
+      ],
+      socratic: [
+        `Khi đọc về “${K(0)}”, điều gì khiến tôi đồng cảm nhất — và vì sao?`,
+        `Niềm tin nào của tôi về “${K(1)}” vừa bị cuốn sách thử thách?`,
+        `Nếu sống đúng với tinh thần cuốn sách, ngày mai của tôi sẽ khác thế nào?`,
+        `Tôi đang né tránh điều gì mà cuốn sách đang nhắc tôi đối diện?`,
+        `Ai trong cuộc đời tôi cần nghe bài học về “${K(2)}” này nhất?`,
+        `Một năm nữa, tôi muốn nhìn lại và thấy mình đã thay đổi điều gì nhờ cuốn sách?`
+      ],
+      bedside: `Đêm nay, hãy thả lỏng và cùng nhìn lại tinh hoa của cuốn sách “${title}”. ` + top.slice(0, 5).join(" ") + ` Bạn không cần nhớ hết mọi điều. Chỉ cần giữ lại một hạt giống nhỏ về ${K(0)}, để nó lặng lẽ nảy mầm trong giấc ngủ. Ngủ ngon nhé.`,
+      chapters: splitChapters(text).slice(0, 80)
+    };
+    DB.userBooks.push(book); save();
+    $("buildStatus").textContent = ""; $("inTitle").value = $("inAuthor").value = $("inText").value = ""; $("inFileName").textContent = "Chạm để chọn tệp từ máy tính hoặc điện thoại";
+    toast(`✨ Đã tạo hồ sơ trí tuệ cho “${title}” (${book.chapters.length} chương).`);
+    openBook(book.id);
+  }, 50);
+}
+function deleteBook() {
+  if (!CUR || !CUR.user || !confirm(`Xóa sách “${CUR.title}” cùng nhật ký liên quan?`)) return;
+  DB.userBooks = DB.userBooks.filter((b) => b.id !== CUR.id);
+  ["journals", "progress", "reviews"].forEach((k) => delete DB[k][CUR.id]); save(); goHome();
+}
+
+/* ===================== KHỞI ĐỘNG ===================== */
+setFont(DB.settings.font || 20); toggleDark(!!DB.settings.dark); renderHome();
+if (window.matchMedia("(display-mode: standalone)").matches || navigator.standalone) $("btnInstall").classList.add("hidden");
+if ("serviceWorker" in navigator && /^https?:$/.test(location.protocol)) navigator.serviceWorker.register("sw.js").catch(() => {});
+const qb = new URLSearchParams(location.search).get("book"); if (qb && findBook(qb)) openBook(qb);
+</script>
+</body>
+</html>
