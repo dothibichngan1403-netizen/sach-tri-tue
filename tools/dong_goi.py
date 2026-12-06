@@ -122,8 +122,10 @@ def build_zip(files) -> Path:
     out = OUT / "SachTriTue_FullPackage.zip"
     with zipfile.ZipFile(out, "w", zipfile.ZIP_DEFLATED) as z:
         for name in ["index.html", "books-data.js", "manifest.json", "sw.js", "icon-192.png", "icon-512.png",
-                     "apple-touch-icon.png", "app.ico", "README.md", "lib/pdf.min.js", "lib/pdf.worker.min.js"]:
-            z.write(ROOT / name, f"SachTriTue_MaNguon/{name}")
+                     "apple-touch-icon.png", "app.ico", "README.md", "auto_sync_github.py",
+                     "data/books_library.json", "lib/pdf.min.js", "lib/pdf.worker.min.js"]:
+            if (ROOT / name).exists():
+                z.write(ROOT / name, f"SachTriTue_MaNguon/{name}")
         for f in files:
             if f and f.exists():
                 z.write(f, f.name)

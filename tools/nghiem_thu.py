@@ -22,6 +22,14 @@ with sync_playwright() as p:
         pg.on("console", lambda m: m.type == "error" and errors.append(f"[{name}] console: {m.text}"))
         pg.goto(TARGET, wait_until="networkidle")
         assert pg.locator(".book").count() >= 6, "Thiếu sách tích hợp"
+        # Kiểm tra nút Làm mới Tủ Sách & Modal Quản trị Đồng bộ GitHub
+        if TARGET.startswith("http"):
+            pg.locator("#btnRefreshCloud").click()
+            pg.wait_for_timeout(500)
+        pg.locator("#btnAdminSync").click()
+        pg.wait_for_selector("#mAdmin.on")
+        pg.screenshot(path=str(SHOT / f"{name}_0_quantri_dongbo.png"), full_page=False)
+        pg.locator("#mAdmin button:has-text('Đóng')").click()
         pg.screenshot(path=str(SHOT / f"{name}_1_tusach.png"), full_page=False)
         pg.locator(".book").first.click()
         for m in (1, 2, 3, 4):

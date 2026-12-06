@@ -1,5 +1,5 @@
-/* Sách Trí Tuệ — Service Worker: lưu cache toàn bộ giao diện & kho dữ liệu để mở tức thì, đọc offline */
-const CACHE = "sach-tri-tue-v1";
+/* Sách Trí Tuệ — Service Worker v2: Network-First cho data/books_library.json, Cache-First cho giao diện */
+const CACHE = "sach-tri-tue-v2";
 const ASSETS = [
   "./",
   "./index.html",
@@ -24,14 +24,32 @@ self.addEventListener("activate", (e) => {
   );
 });
 
-// Ưu tiên cache (mở tức thì), đồng thời cập nhật ngầm khi có mạng
 self.addEventListener("fetch", (e) => {
   if (e.request.method !== "GET") return;
+  const url = new URL(e.request.url);
+
+  // Tệp tủ sách dùng chung luôn ưu tiên tải mới nhất từ mạng (chống cache cũ)
+  if (url.pathname.endsWith("/data/books_library.json")) {
+    e.respondWith(
+      fetch(e.request, { cache: "no-store" })
+        .then((res) => {
+          if (res && res.ok) {
+            const copy = res.clone();
+            caches.open(CACHE).then((c) => c.put("./data/books_library.json", copy));
+          }
+          return res;
+        })
+        .catch(() => caches.match("./data/books_library.json"))
+    );
+    return;
+  }
+
+  // Các tệp giao diện mở tức thì từ cache và tự cập nhật ngầm
   e.respondWith(
     caches.match(e.request, { ignoreSearch: true }).then((cached) => {
       const network = fetch(e.request)
         .then((res) => {
-          if (res && res.ok && new URL(e.request.url).origin === self.location.origin) {
+          if (res && res.ok && url.origin === self.location.origin) {
             const copy = res.clone();
             caches.open(CACHE).then((c) => c.put(e.request, copy));
           }

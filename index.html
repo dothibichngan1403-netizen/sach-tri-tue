@@ -134,6 +134,9 @@ textarea:focus,input[type=text]:focus{outline:none;border-color:var(--gold);box-
 .mdl{background:var(--bg);border:2px solid var(--gold);border-radius:22px;max-width:720px;width:100%;max-height:88vh;overflow:auto;padding:22px 24px;box-shadow:0 20px 60px rgba(0,0,0,.35)}
 .mdl h2{margin-bottom:10px}
 .step{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:14px 16px;margin-bottom:12px}
+.switch-row{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:12px 14px;border-radius:14px;background:var(--card);border:1px solid var(--line);margin-bottom:12px;cursor:pointer}
+.switch-row input{width:24px;height:24px;accent-color:var(--ok);flex:0 0 auto}
+.sync-pill{display:inline-flex;align-items:center;gap:6px;font-size:.78rem;font-weight:700;padding:4px 12px;border-radius:999px;background:rgba(78,122,62,.14);color:var(--ok);margin-bottom:10px}
 .toast{position:fixed;left:50%;bottom:calc(24px + env(safe-area-inset-bottom));transform:translateX(-50%);background:#3B2213;color:#FDF0D8;border:1.5px solid #C6934B;padding:12px 20px;border-radius:14px;font-weight:600;z-index:200;max-width:92vw;text-align:center;box-shadow:0 10px 30px rgba(0,0,0,.3)}
 footer{text-align:center;padding:26px 16px calc(30px + env(safe-area-inset-bottom));border-top:1px solid var(--line);color:var(--ink2);font-size:.85rem;background:linear-gradient(180deg,transparent,var(--bg2))}
 footer .sig{font-family:"Brush Script MT","Segoe Script",cursive;font-size:1.6rem;color:var(--gold)}
@@ -163,6 +166,7 @@ footer .sig{font-family:"Brush Script MT","Segoe Script",cursive;font-size:1.6re
     <button class="tbtn gold" id="btnInstall" onclick="installApp()">⬇️ Cài Đặt Ứng Dụng</button>
     <button class="tbtn" onclick="toggleDark()" id="btnDark">🌙 Ban Đêm</button>
     <label class="fsbox" title="Cỡ chữ">A<input type="range" min="18" max="28" step="1" id="fsRange" oninput="setFont(this.value)"><b>A</b> <span id="fsVal">20</span></label>
+    <button class="tbtn" id="btnAdminSync" onclick="openAdminModal()" title="Chế độ Quản trị & Đồng bộ GitHub (Dành riêng cho Chị Ngân)">☁️ Quản Trị</button>
     <button class="tbtn" onclick="openModal('mGuide')">❔ Hướng Dẫn</button>
   </div>
 </header>
@@ -174,9 +178,11 @@ footer .sig{font-family:"Brush Script MT","Segoe Script",cursive;font-size:1.6re
       <h1>Tủ Sách Tinh Hoa — Khai Mở Người Thầy Bên Trong</h1>
       <p>Mỗi cuốn sách là một hành trình chuyển hóa. Chọn một cuốn sách để bắt đầu với 4 chế độ: Tinh Hoa Nhanh, Giải Mã Chuyên Sâu, Người Thầy Bên Trong và Bài Đọc Đầu Giường.</p>
       <div class="path" id="pathBar"></div>
+      <div class="due hidden" id="syncNotice" style="background:rgba(78,122,62,.14);border-color:var(--ok);color:var(--ok)"></div>
       <div class="due hidden" id="dueBox"></div>
       <div class="row" style="margin-top:14px">
         <button class="btn" onclick="showView('vAdd')">➕ Nạp Sách Mới</button>
+        <button class="btn line" id="btnRefreshCloud" onclick="fetchCloudLibrary(true)">🔄 Làm mới Tủ Sách</button>
         <button class="btn line" onclick="exportData()">💾 Xuất File Sao Lưu</button>
         <button class="btn line" onclick="document.getElementById('importFile').click()">📂 Nhập File Sao Lưu</button>
         <input type="file" id="importFile" accept=".json,application/json" class="hidden" onchange="importData(this)">
@@ -242,25 +248,199 @@ footer .sig{font-family:"Brush Script MT","Segoe Script",cursive;font-size:1.6re
     <div class="step"><b>💻 Máy tính Windows (Chrome / Edge):</b><br>Bấm biểu tượng <b>Cài đặt ⊕</b> ở cuối thanh địa chỉ, hoặc nút <b>“⬇️ Cài Đặt Ứng Dụng”</b>. Ứng dụng mở thành cửa sổ riêng, gọn nhẹ.</div>
     <div class="step"><b>📚 4 bước dùng nhanh:</b><br>① Chọn một cuốn sách trong Tủ Sách → ② Đọc <b>Tinh Hoa Nhanh</b> và làm hành động 24 giờ → ③ Viết nhật ký ở <b>Người Thầy Bên Trong</b> → ④ Tối nghe <b>Bài Đọc Đầu Giường</b> và bấm <b>“Bắt đầu lịch ôn 1-7-30-90”</b>.</div>
     <div class="step"><b>🔄 Đồng bộ máy tính ↔ điện thoại:</b><br>Nhật ký, tiến độ và sách tự nạp được lưu ngay trên thiết bị. Bấm <b>“💾 Xuất File Sao Lưu”</b> trên máy này, gửi tệp .json qua Zalo, rồi bấm <b>“📂 Nhập File Sao Lưu”</b> trên máy kia.</div>
+    <div class="step"><b>☁️ Đồng bộ Tủ Sách tự động cho Chị Ngân (Jenifer_DoNa):</b><br>1. Bấm nút <b>“☁️ Quản Trị”</b> trên thanh tiêu đề → dán <b>GitHub Personal Access Token (PAT)</b> có quyền <i>Contents: Read &amp; Write</i> (chỉ cần nhập 1 lần duy nhất, lưu bảo mật riêng trên thiết bị của Chị Ngân).<br>2. Bật nút gạt <b>“Tự động đẩy lên GitHub ngay khi nạp sách mới”</b>.<br>3. Từ đó, mỗi khi Chị Ngân nạp sách mới trên PC hay điện thoại, Tủ Sách tự cập nhật lên GitHub; tất cả học viên mở link cũ hoặc mã QR cũ đều tự động thấy sách mới ngay lập tức!</div>
     <div class="row" style="justify-content:flex-end"><button class="btn" onclick="closeModal('mGuide')">Đã hiểu</button></div>
+  </div>
+</div>
+
+<!-- ============ CHẾ ĐỘ QUẢN TRỊ & ĐỒNG BỘ GITHUB (DÀNH RIÊNG CHO CHỊ NGÂN) ============ -->
+<div class="modal" id="mAdmin" onclick="if(event.target===this)closeModal('mAdmin')">
+  <div class="mdl">
+    <h2>☁️ Chế Độ Quản Trị &amp; Đồng Bộ (Dành Riêng Cho Chị Ngân)</h2>
+    <div class="sync-pill" id="adminStatusPill">🔒 Chưa kích hoạt đồng bộ tự động trên thiết bị này</div>
+    <p style="color:var(--ink2);margin-bottom:14px">Nhập <b>GitHub Personal Access Token (PAT)</b> một lần duy nhất trên máy tính hoặc điện thoại của Chị Ngân. Token chỉ lưu cục bộ trong trình duyệt này — học viên và khách xem link không thấy và không sửa được.</p>
+    <div class="field">
+      <label for="inAdminPat">GitHub Personal Access Token (PAT)</label>
+      <input type="password" id="inAdminPat" placeholder="github_pat_... hoặc ghp_..." autocomplete="off">
+      <div style="font-size:.76rem;color:var(--muted);margin-top:5px">Kho đích: <b>dothibichngan1403-netizen/sach-tri-tue</b> → <code>data/books_library.json</code> • <a href="https://github.com/settings/personal-access-tokens/new" target="_blank" rel="noopener" style="color:var(--wine)">Tạo PAT nhanh trên GitHub (chọn quyền Contents: Read &amp; Write)</a></div>
+    </div>
+    <label class="switch-row">
+      <span><b>Tự động đẩy lên GitHub ngay khi nạp sách mới</b><br><small style="color:var(--muted)">Áp dụng cho cả PC và điện thoại Samsung / iPhone</small></span>
+      <input type="checkbox" id="chkAutoPush" checked>
+    </label>
+    <div id="adminSyncLog" style="font-size:.82rem;color:var(--ink2);margin-bottom:12px;min-height:22px"></div>
+    <div class="row">
+      <button class="btn" onclick="saveAdminConfig()">💾 Lưu Cấu Hình</button>
+      <button class="btn gold" onclick="pushCloudLibrary('Đồng bộ thủ công toàn bộ Tủ Sách')">⬆️ Đẩy Tủ Sách Lên GitHub Ngay</button>
+      <button class="btn line sm" onclick="clearAdminConfig()">🗑️ Xóa Token</button>
+      <button class="btn line sm" style="margin-left:auto" onclick="closeModal('mAdmin')">Đóng</button>
+    </div>
   </div>
 </div>
 
 <script src="books-data.js"></script>
 <script>
-/* ===================== LƯU TRỮ CỤC BỘ ===================== */
+/* ===================== LƯU TRỮ CỤC BỘ & ĐỒNG BỘ GITHUB ===================== */
 const KEY = "sachTriTue_v1";
-const DB = Object.assign({ userBooks: [], journals: {}, progress: {}, reviews: {}, settings: { font: 20, dark: false } },
+const ADMIN_KEY = "sachTriTue_admin_v1";
+const GH_REPO = "dothibichngan1403-netizen/sach-tri-tue";
+const GH_DATA_PATH = "data/books_library.json";
+const DB = Object.assign({ userBooks: [], journals: {}, progress: {}, reviews: {}, seenCloudIds: [], settings: { font: 20, dark: false } },
   JSON.parse(localStorage.getItem(KEY) || "{}"));
+const ADMIN = Object.assign({ pat: "", autoPush: true }, JSON.parse(localStorage.getItem(ADMIN_KEY) || "{}"));
+let CLOUD_BOOKS = [];
 function save() { localStorage.setItem(KEY, JSON.stringify(DB)); }
+function saveAdmin() { localStorage.setItem(ADMIN_KEY, JSON.stringify(ADMIN)); updateAdminUI(); }
 const $ = (id) => document.getElementById(id);
 const esc = (s) => String(s ?? "").replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
-function toast(msg) { const t = document.createElement("div"); t.className = "toast"; t.textContent = msg; document.body.appendChild(t); setTimeout(() => t.remove(), 3200); }
+function toast(msg) { const t = document.createElement("div"); t.className = "toast"; t.textContent = msg; document.body.appendChild(t); setTimeout(() => t.remove(), 3800); }
 function openModal(id) { $(id).classList.add("on"); }
 function closeModal(id) { $(id).classList.remove("on"); }
-const allBooks = () => [...window.SACH_BUILTIN, ...DB.userBooks];
+function allBooks() {
+  const map = new Map();
+  (CLOUD_BOOKS.length ? CLOUD_BOOKS : window.SACH_BUILTIN).forEach((b) => map.set(b.id, b));
+  (window.SACH_BUILTIN || []).forEach((b) => { if (!map.has(b.id)) map.set(b.id, b); });
+  (DB.userBooks || []).forEach((b) => map.set(b.id, b));
+  return Array.from(map.values());
+}
 const findBook = (id) => allBooks().find((b) => b.id === id);
 let CUR = null, MODE = 1;
+
+function updateAdminUI() {
+  const active = !!(ADMIN.pat && ADMIN.pat.trim());
+  const btn = $("btnAdminSync");
+  if (btn) btn.textContent = active ? "☁️ Quản Trị ✓" : "☁️ Quản Trị";
+  const pill = $("adminStatusPill");
+  if (pill) pill.textContent = active
+    ? (ADMIN.autoPush ? "✅ Đã bật tự động đồng bộ lên GitHub cho Chị Ngân" : "🔑 Đã lưu Token (tự động đẩy đang tắt)")
+    : "🔒 Chưa kích hoạt đồng bộ tự động trên thiết bị này";
+}
+function openAdminModal() {
+  $("inAdminPat").value = ADMIN.pat || "";
+  $("chkAutoPush").checked = ADMIN.autoPush !== false;
+  $("adminSyncLog").textContent = "";
+  updateAdminUI();
+  openModal("mAdmin");
+}
+function saveAdminConfig() {
+  ADMIN.pat = $("inAdminPat").value.trim();
+  ADMIN.autoPush = $("chkAutoPush").checked;
+  saveAdmin();
+  $("adminSyncLog").textContent = ADMIN.pat ? "✅ Đã lưu cấu hình bảo mật trên thiết bị này!" : "ℹ️ Đã cập nhật (chưa có Token).";
+  toast(ADMIN.pat ? "✅ Đã kích hoạt Chế độ Quản trị & Đồng bộ GitHub!" : "Đã lưu cài đặt quản trị.");
+}
+function clearAdminConfig() {
+  if (!confirm("Xóa GitHub Token khỏi trình duyệt này?")) return;
+  ADMIN.pat = "";
+  $("inAdminPat").value = "";
+  saveAdmin();
+  $("adminSyncLog").textContent = "🗑️ Đã xóa Token khỏi thiết bị.";
+  toast("Đã xóa GitHub Token khỏi thiết bị này.");
+}
+function utf8ToBase64(str) {
+  const bytes = new TextEncoder().encode(str);
+  let bin = "";
+  bytes.forEach((b) => { bin += String.fromCharCode(b); });
+  return btoa(bin);
+}
+async function fetchCloudLibrary(manual = false) {
+  if (location.protocol === "file:") {
+    if (manual) toast("ℹ️ Bạn đang mở bản Offline 1-File. Hãy mở link Online để tải sách mới nhất từ GitHub.");
+    return;
+  }
+  const btn = $("btnRefreshCloud");
+  if (btn && manual) btn.textContent = "⏳ Đang làm mới…";
+  try {
+    const res = await fetch(`./${GH_DATA_PATH}?t=${Date.now()}`, { cache: "no-store" });
+    if (!res.ok) throw new Error("HTTP " + res.status);
+    const payload = await res.json();
+    const list = Array.isArray(payload.books) ? payload.books : [];
+    if (!list.length) return;
+    CLOUD_BOOKS = list;
+    const builtinIds = new Set((window.SACH_BUILTIN || []).map((b) => b.id));
+    const prevSeen = new Set(DB.seenCloudIds || []);
+    const newCloud = list.filter((b) => !prevSeen.has(b.id) && !builtinIds.has(b.id));
+    DB.seenCloudIds = list.map((b) => b.id);
+    save();
+    renderHome();
+    if (newCloud.length > 0) {
+      const msg = `✨ Đã cập nhật ${newCloud.length} cuốn sách mới từ Jenifer_DoNa`;
+      const box = $("syncNotice");
+      if (box) { box.textContent = msg; box.classList.remove("hidden"); }
+      toast(msg);
+    } else if (manual) {
+      toast(`✅ Tủ Sách đã là bản mới nhất (${list.length} cuốn từ Jenifer_DoNa).`);
+    }
+  } catch (e) {
+    if (manual) toast("⚠️ Không thể kết nối GitHub lúc này — đang dùng Tủ Sách lưu sẵn trên máy.");
+  } finally {
+    if (btn) btn.textContent = "🔄 Làm mới Tủ Sách";
+  }
+}
+async function pushCloudLibrary(reasonTitle) {
+  const token = (ADMIN.pat || "").trim();
+  if (!token) {
+    toast("⚠️ Chưa nhập GitHub Token trong mục ☁️ Quản Trị.");
+    return false;
+  }
+  const setLog = (m) => { const el = $("adminSyncLog"); if (el) el.textContent = m; };
+  toast("⏳ Đang đồng bộ sách mới lên GitHub...");
+  setLog("⏳ Đang đồng bộ sách mới lên GitHub...");
+  try {
+    const apiUrl = `https://api.github.com/repos/${GH_REPO}/contents/${GH_DATA_PATH}`;
+    const headers = {
+      "Authorization": `Bearer ${token}`,
+      "Accept": "application/vnd.github+json",
+      "Content-Type": "application/json"
+    };
+    let sha = undefined;
+    const getRes = await fetch(apiUrl + "?ref=main&t=" + Date.now(), { headers, cache: "no-store" });
+    if (getRes.ok) {
+      const meta = await getRes.json();
+      sha = meta.sha;
+    }
+    const nowIso = new Date().toISOString();
+    const mergedBooks = allBooks().map((b) => Object.assign({}, b, {
+      cloud: true,
+      y_chinh: b.y_chinh || b.coreIdeas || [],
+      bai_viet: b.bai_viet || b.bedside || "",
+      loi_khuyen: b.loi_khuyen || `${b.principle || ""} — Hành động 24h: ${b.action24h || ""}`,
+      infographic: b.infographic || { title: b.title, theme: b.theme, soul: b.soul, points: (b.coreIdeas || []).slice(0, 5), signature: "Jenifer_DoNa" },
+      mindmap: b.mindmap || { center: b.title, branches: [{ name: "Linh hồn", items: [b.soul || ""] }, { name: "5 Tư tưởng cốt lõi", items: b.coreIdeas || [] }] },
+      ngay_cap_nhat: b.ngay_cap_nhat || nowIso
+    }));
+    const payload = {
+      version: 1,
+      brand: "Jenifer_DoNa",
+      repo: GH_REPO,
+      updated_at: nowIso,
+      books: mergedBooks
+    };
+    const body = {
+      message: `Cap nhat Tu Sach Tri Tue: ${reasonTitle || "Sach moi"}`,
+      content: utf8ToBase64(JSON.stringify(payload, null, 2)),
+      branch: "main"
+    };
+    if (sha) body.sha = sha;
+    const putRes = await fetch(apiUrl, { method: "PUT", headers, body: JSON.stringify(body) });
+    if (!putRes.ok) {
+      const err = await putRes.json().catch(() => ({}));
+      throw new Error(err.message || ("HTTP " + putRes.status));
+    }
+    CLOUD_BOOKS = mergedBooks;
+    DB.seenCloudIds = mergedBooks.map((b) => b.id);
+    save();
+    const okMsg = "✅ Đã cập nhật thành công! Mọi người mở link đều đã thấy cuốn sách này.";
+    setLog(okMsg);
+    toast(okMsg);
+    return true;
+  } catch (e) {
+    const errMsg = "⚠️ Lỗi đồng bộ GitHub: " + e.message + " (kiểm tra lại PAT có quyền Contents: Read & Write).";
+    setLog(errMsg);
+    toast(errMsg);
+    return false;
+  }
+}
 
 /* ===================== CÀI ĐẶT GIAO DIỆN ===================== */
 function setFont(v) { DB.settings.font = +v; document.documentElement.style.setProperty("--fs", v + "px"); $("fsVal").textContent = v; $("fsRange").value = v; save(); }
@@ -561,22 +741,37 @@ function buildBook() {
         `Một năm nữa, tôi muốn nhìn lại và thấy mình đã thay đổi điều gì nhờ cuốn sách?`
       ],
       bedside: `Đêm nay, hãy thả lỏng và cùng nhìn lại tinh hoa của cuốn sách “${title}”. ` + top.slice(0, 5).join(" ") + ` Bạn không cần nhớ hết mọi điều. Chỉ cần giữ lại một hạt giống nhỏ về ${K(0)}, để nó lặng lẽ nảy mầm trong giấc ngủ. Ngủ ngon nhé.`,
-      chapters: splitChapters(text).slice(0, 80)
+      chapters: splitChapters(text).slice(0, 80),
+      y_chinh: core,
+      bai_viet: `Đêm nay, hãy thả lỏng và cùng nhìn lại tinh hoa của cuốn sách “${title}”. ` + top.slice(0, 5).join(" "),
+      loi_khuyen: `${A.principle || ""} — Hành động 24h: Thực hành một ý tưởng về “${K(0)}”.`,
+      infographic: { title, theme: "Từ khóa: " + kw.slice(0, 3).join(" • "), soul: top[0] || "", points: core, signature: "Jenifer_DoNa" },
+      mindmap: { center: title, branches: [{ name: "Linh hồn", items: [top[0] || ""] }, { name: "5 Tư tưởng cốt lõi", items: core }] },
+      ngay_cap_nhat: new Date().toISOString()
     };
     DB.userBooks.push(book); save();
     $("buildStatus").textContent = ""; $("inTitle").value = $("inAuthor").value = $("inText").value = ""; $("inFileName").textContent = "Chạm để chọn tệp từ máy tính hoặc điện thoại";
     toast(`✨ Đã tạo hồ sơ trí tuệ cho “${title}” (${book.chapters.length} chương).`);
     openBook(book.id);
+    if (ADMIN.pat && ADMIN.autoPush !== false) {
+      pushCloudLibrary(title);
+    }
   }, 50);
 }
 function deleteBook() {
   if (!CUR || !CUR.user || !confirm(`Xóa sách “${CUR.title}” cùng nhật ký liên quan?`)) return;
+  const delTitle = CUR.title;
   DB.userBooks = DB.userBooks.filter((b) => b.id !== CUR.id);
+  CLOUD_BOOKS = CLOUD_BOOKS.filter((b) => b.id !== CUR.id);
   ["journals", "progress", "reviews"].forEach((k) => delete DB[k][CUR.id]); save(); goHome();
+  if (ADMIN.pat && ADMIN.autoPush !== false) {
+    pushCloudLibrary("Xoa sach " + delTitle);
+  }
 }
 
 /* ===================== KHỞI ĐỘNG ===================== */
-setFont(DB.settings.font || 20); toggleDark(!!DB.settings.dark); renderHome();
+setFont(DB.settings.font || 20); toggleDark(!!DB.settings.dark); updateAdminUI(); renderHome();
+fetchCloudLibrary(false);
 if (window.matchMedia("(display-mode: standalone)").matches || navigator.standalone) $("btnInstall").classList.add("hidden");
 if ("serviceWorker" in navigator && /^https?:$/.test(location.protocol)) navigator.serviceWorker.register("sw.js").catch(() => {});
 const qb = new URLSearchParams(location.search).get("book"); if (qb && findBook(qb)) openBook(qb);
